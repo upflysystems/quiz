@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz course à pied</title>
+<meta name="claude:search" content="Quiz de génération de leads pour coureurs : le visiteur répond à huit à neuf questions illustrées (objectif, douleur, niveau, frein, défi, temps, accompagnement, échéance, budget) sur son objectif, son niveau, son temps et son budget, laisse prénom, email et téléphone pour débloquer sa recommandation, puis est invité à réserver un appel pour l'offre la plus adaptée. Tuiles de réponses avec pictogrammes, piste de progression avec un coureur, carte blanche sur fond crème, boutons orange et titres vert pétrole. Aussi appelé funnel, tunnel de vente ou questionnaire de qualification.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#faf8f5;--ink:#034448;--deep:#10312e;--mute:#5e7273;--or:#f57920;--or2:#e5690f;--soft:#fff2e7;--line:#e3e6e2}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;display:flex;justify-content:center;align-items:flex-start;padding:clamp(20px,5vh,64px) 16px}
+h2,h3{font-family:Poppins,Inter,sans-serif;margin:0;line-height:1.2}
+.card{width:100%;max-width:680px;background:#fff;border-radius:16px;box-shadow:0 1px 2px #0000000d,0 12px 36px #0344481f;padding:clamp(20px,4.5vw,36px);overflow:hidden}
+.anim{animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+/* piste de progression */
+.trk{position:relative;height:40px;margin:2px 6px 22px}
+.trk .rail{position:absolute;left:0;right:0;bottom:6px;height:8px;border-radius:4px;background:#eef1ee}
+.trk .fill{position:absolute;left:0;bottom:6px;height:8px;border-radius:4px;background:linear-gradient(90deg,#ffa05c,var(--or));transition:width .5s cubic-bezier(.3,.7,.3,1)}
+.trk .run{position:absolute;bottom:10px;width:30px;height:30px;margin-left:-15px;transition:left .5s cubic-bezier(.3,.7,.3,1)}
+.trk .flag{position:absolute;right:-4px;bottom:10px;width:24px;height:30px}
+.step{display:inline-block;padding:3px 12px;border-radius:20px;background:var(--soft);color:var(--or2);font:600 13px Inter,sans-serif;margin-bottom:10px}
+h2{font-size:clamp(21px,4.2vw,27px);font-weight:600;color:var(--deep)}
+.center{text-align:center}
+/* tuiles de réponse */
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));}
+.opts.q4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts{gap:12px;margin-top:22px}
+.opt{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 14px 18px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--deep);font:500 15.5px/1.35 Inter,sans-serif;text-align:center;cursor:pointer;transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}
+.opt:hover{border-color:#f9b27e;transform:translateY(-2px);box-shadow:0 6px 16px #f5792022}
+.opt .ic{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:#f4f1ea;transition:background .15s}
+.opt svg{width:46px;height:46px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.opt .a{fill:var(--or);stroke:none}.opt .s{stroke:var(--or)}
+.opt.on{border-color:var(--or);background:var(--soft)}
+.opt.on .ic{background:#fff}
+.opt .ck{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:var(--or);display:none;place-items:center}
+.opt.on .ck{display:grid}
+.opt .ck svg{width:14px;height:14px;stroke:#fff;stroke-width:3.5}
+@media(max-width:540px){
+  .opts,.opts.q4{grid-template-columns:minmax(0,1fr)}
+  .opt{flex-direction:row;text-align:left;padding:12px 44px 12px 12px;gap:14px}
+  .opt .ic{width:56px;height:56px;flex:none}.opt svg{width:36px;height:36px}
+  .opt .ck{top:50%;margin-top:-12px}
+}
+.opt:focus-visible,.btn:focus-visible,.back:focus-visible{outline:3px solid #f5792066;outline-offset:2px}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 4px;border:0;background:none;color:var(--mute);font:500 15px Inter,sans-serif;cursor:pointer}
+/* optin */
+.tease{position:relative;margin:20px auto 0;max-width:420px;border-radius:14px;background:linear-gradient(135deg,#034448,#0b5a5e);padding:18px;color:#fff;overflow:hidden}
+.tease .blur{filter:blur(5px);opacity:.85;user-select:none}
+.tease .blur b{display:block;font:700 20px Poppins,sans-serif;margin:8px 0}
+.tease .blur span{display:block;height:9px;border-radius:5px;background:#ffffff55;margin:9px 0}
+.tease .lock{position:absolute;inset:0;display:grid;place-items:center}
+.tease .lock div{display:flex;align-items:center;gap:8px;background:#fff;color:var(--deep);padding:8px 16px;border-radius:24px;font:600 14px Inter,sans-serif;box-shadow:0 4px 14px #0003}
+.tease .lock svg{width:18px;height:18px;fill:none;stroke:var(--or);stroke-width:2.5;stroke-linecap:round}
+form{display:grid;gap:12px;margin:20px auto 0;max-width:420px}
+input[type=text],input[type=email],input[type=tel]{width:100%;height:50px;padding:0 16px;border:1px solid #d9dedb;border-radius:10px;font:16px Inter,sans-serif;color:var(--ink);background:#fff}
+input::placeholder{color:#8a9696}
+input:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px #f5792033}
+.tel{display:flex;border:1px solid #d9dedb;border-radius:10px;overflow:hidden}
+.tel:focus-within{border-color:var(--or);box-shadow:0 0 0 3px #f5792033}
+.tel span{display:flex;align-items:center;padding:0 12px;background:#f6f7f5;color:var(--mute);font-weight:500;border-right:1px solid #d9dedb}
+.tel input{border:0!important;box-shadow:none!important;border-radius:0}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);cursor:pointer}
+.chk input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--or);flex:none}
+.err{color:#c0392b;font-size:14px;margin:-2px 0 0}
+.err:empty{display:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:0 20px;border:0;border-radius:8px;background:var(--or);color:#fff;font:600 17px Inter,sans-serif;text-decoration:none;cursor:pointer;text-align:center;box-shadow:0 6px 16px #f5792040}
+.btn:hover{background:var(--or2)}
+.btn svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.trust{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin-top:4px;font-size:13px;color:var(--mute)}
+/* résultat */
+.res{text-align:center}
+.badge{position:relative;width:150px;height:150px;margin:0 auto 6px}
+.badge svg{width:100%;height:100%}
+.res h2{font-size:clamp(24px,5vw,31px);font-weight:700;color:var(--ink);margin-top:10px}
+.focus{display:inline-flex;margin:12px 0 0;padding:8px 14px;border-radius:10px;background:#eef5f3;color:var(--deep);font-size:15px}
+.focus strong{color:var(--ink)}
+.pill{display:inline-block;padding:5px 14px;border:1px solid #f9c9a4;border-radius:20px;background:var(--soft);color:var(--or2);font:600 13px Inter,sans-serif}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+@media(max-width:540px){.perks{grid-template-columns:minmax(0,1fr)}}
+.perk{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;border-radius:12px;background:#f6f4ee;color:var(--deep);font-size:14.5px;line-height:1.35}
+@media(max-width:540px){.perk{flex-direction:row;text-align:left;padding:10px 14px}}
+.perk svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.perk .a{fill:var(--or);stroke:none}.perk .s{stroke:var(--or)}
+.path{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 20px;font-size:13.5px;color:var(--mute);flex-wrap:wrap}
+.path b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font:600 12px Inter,sans-serif;margin-right:4px}
+.path i{width:18px;height:2px;background:#d5dbd8}
+.conf{position:absolute;width:8px;height:8px;border-radius:2px;animation:pop .9s ease-out both}
+@keyframes pop{from{opacity:0;transform:translate(0,0) scale(.3)}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.anim,.conf{animation:none}.trk .fill,.trk .run,.opt{transition:none}}
+</style>
+</head>
+<body>
+<div class="card" id="app" aria-live="polite"></div>
+
+<script>
+{
+/* ===== À configurer ===== */
+const CONFIG={
+  webhook:"",              // URL qui reçoit le lead (Zapier, Make, CRM…) en POST JSON
+  booking:{                // Lien de prise de rendez-vous par offre (Calendly, Cal.com…)
+    club:"",
+    acc:"",
+    perf:""
+  },
+  prefill:true             // ajoute prénom et email au lien de réservation (format Calendly)
+};
+
+/* Pictogrammes (viewBox 48×48) : a = aplat orange, s = trait orange */
+const pie=f=>{const a=f*2*Math.PI,x=24+15*Math.sin(a),y=27-15*Math.cos(a);return `<path class="a" d="M24 27V12A15 15 0 ${f>.5?1:0} 1 ${x.toFixed(1)} ${y.toFixed(1)}Z" opacity=".9"/><circle cx="24" cy="27" r="15"/><path d="M21 7h6M24 7v5"/>`};
+const coins=n=>{let o="";const W=13,g=2,x0=24-(n*W+(n-1)*g)/2;for(let i=0;i<n;i++){const h=3+i;for(let j=0;j<h;j++)o+=`<rect x="${x0+i*(W+g)}" y="${41-(j+1)*6}" width="${W}" height="5" rx="2.5" ${j===h-1?'class="a"':""}/>`}return o};
+const I={
+  shoe:`<path d="M5 33c0-7 2-15 4-18h8l2 6c5 2 11 3 17 4 5 1 7 4 7 7v3H5z"/><path class="s" d="M12 19l5 3M13 24l6 2M5 37h38"/>`,
+  hurt:`<g transform="rotate(-45 24 24)"><rect x="5" y="17" width="38" height="14" rx="7"/><rect class="a" x="18" y="17" width="12" height="14" opacity=".9"/></g><circle cx="22" cy="22" r="1"/><circle cx="26" cy="26" r="1"/>`,
+  up:`<path d="M7 40h34"/><path class="s" d="M9 33l10-10 7 6 13-14M31 15h8v8"/>`,
+  sofa:`<path d="M11 23v-4a4 4 0 014-4h18a4 4 0 014 4v4"/><path d="M8 23a3 3 0 013 3v4h26v-4a3 3 0 016 0v9H5v-9a3 3 0 013-3z"/><path class="s" d="M11 35v4M37 35v4"/><path class="s" d="M30 7h5l-5 5h5"/>`,
+  cal1:`<rect x="7" y="11" width="34" height="29" rx="4"/><path d="M7 19h34M16 7v7M32 7v7"/><circle class="a" cx="17" cy="27" r="3"/>`,
+  cal3:`<rect x="7" y="11" width="34" height="29" rx="4"/><path d="M7 19h34M16 7v7M32 7v7"/><circle class="a" cx="15" cy="26" r="2.6"/><circle class="a" cx="24" cy="26" r="2.6"/><circle class="a" cx="33" cy="26" r="2.6"/><circle class="a" cx="15" cy="34" r="2.6"/><circle class="a" cx="24" cy="34" r="2.6"/>`,
+  medal:`<path class="s" d="M16 5l8 15M32 5l-8 15"/><circle cx="24" cy="31" r="11"/><path class="a" d="M24 24l2 4.3 4.6.6-3.4 3.2.9 4.6L24 34.4l-4.1 2.3.9-4.6-3.4-3.2 4.6-.6z"/>`,
+  sand:`<path d="M13 6h22M13 42h22M16 6c0 10 16 10 16 18s-16 8-16 18M32 6c0 10-16 10-16 18s16 8 16 18"/><path class="a" d="M18 39c1-5 11-5 12 0z"/>`,
+  heart:`<path class="a" d="M24 40S7 30 7 18a8.5 8.5 0 0117-3 8.5 8.5 0 0117 3c0 12-17 22-17 22z" opacity=".9"/><path d="M24 40S7 30 7 18a8.5 8.5 0 0117-3 8.5 8.5 0 0117 3c0 12-17 22-17 22z"/>`,
+  t1:pie(.15),t2:pie(.4),t3:pie(.75),
+  group:`<circle cx="24" cy="15" r="5"/><path d="M15 38c0-6 4-11 9-11s9 5 9 11"/><circle class="a" cx="11" cy="19" r="4"/><circle class="a" cx="37" cy="19" r="4"/><path class="s" d="M4 37c0-5 3-9 7-9M44 37c0-5-3-9-7-9"/>`,
+  plan:`<rect x="10" y="9" width="28" height="33" rx="3"/><rect class="a" x="18" y="5" width="12" height="7" rx="2"/><path class="s" d="M16 23l3 3 5-5"/><path d="M27 24h5M16 33h16"/>`,
+  coach:`<path d="M8 11h32a3 3 0 013 3v17a3 3 0 01-3 3H22l-9 7v-7H8a3 3 0 01-3-3V14a3 3 0 013-3z"/><circle class="a" cx="16" cy="22.5" r="2.6"/><circle class="a" cx="24" cy="22.5" r="2.6"/><circle class="a" cx="32" cy="22.5" r="2.6"/>`,
+  c1:coins(1),c2:coins(2),c3:coins(3),
+  flag:`<path d="M12 43V6"/><path class="a" d="M12 8h24l-5 7 5 7H12z" opacity=".9"/><path d="M12 8h24l-5 7 5 7H12"/>`,
+  free:`<rect x="10" y="22" width="28" height="20" rx="4"/><path class="s" d="M17 22v-7a7 7 0 0113.5-2.5"/><circle class="a" cx="24" cy="32" r="3"/>`,
+  live:`<rect x="6" y="11" width="36" height="24" rx="4"/><path class="a" d="M21 18l9 5-9 5z"/><path d="M16 41h16"/>`,
+  food:`<circle cx="24" cy="26" r="15"/><circle class="a" cx="24" cy="26" r="7" opacity=".9"/><path d="M24 4v6"/>`,
+  sun:`<circle class="a" cx="24" cy="28" r="8"/><path class="s" d="M24 12v4M12 28H8M40 28h-4M13 17l3 3M35 17l-3 3"/><path d="M6 38h36"/>`,
+  bolt:`<path class="a" d="M27 4L11 27h11l-3 17 17-24H25z" opacity=".9"/><path d="M27 4L11 27h11l-3 17 17-24H25z"/>`,
+  loop:`<path d="M38 19a15 15 0 00-27-5"/><path class="s" d="M10 7v7h7"/><path d="M10 29a15 15 0 0027 5"/><path class="s" d="M38 41v-7h-7"/>`,
+  sign:`<path d="M24 5v37M15 42h18"/><path class="a" d="M24 9h14l4 4.5-4 4.5H24z" opacity=".9"/><path d="M24 9h14l4 4.5-4 4.5H24z"/><path d="M24 23H10l-4 4.5 4 4.5h14z"/>`,
+  ok:`<circle cx="24" cy="24" r="17"/><path class="s" d="M16 24.5l5.5 5.5L32 19"/>`,
+  soon:`<circle cx="24" cy="24" r="17"/><path class="s" d="M24 14v10l7 4"/><circle class="a" cx="24" cy="24" r="2.6"/>`,
+  later:`<rect x="7" y="11" width="34" height="29" rx="4"/><path d="M7 19h34M16 7v7M32 7v7"/><path class="s" d="M16 30h15M27 26l4 4-4 4"/>`
+};
+const ico=k=>`<svg viewBox="0 0 48 48" aria-hidden="true">${I[k]}</svg>`;
+const CHECK=`<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+
+const OFFERS={
+  club:{name:"Club",title:"le Club est fait pour toi",icon:"group",
+    pts:[["live","Formation et lives avec Willy"],["food","Masterclass nutrition, kiné et coureurs invités"],["sun","Les matins qui bougent"]],
+    cta:"Réserver mon appel offert de 20 min"},
+  acc:{name:"Club + Accompagnement",title:"il te faut un accompagnement personnalisé",icon:"plan",
+    pts:[["plan","Plan personnalisé de reprise"],["coach","Un coach disponible chaque semaine"],["live","Formation, lives et masterclass"]],
+    cta:"Réserver mon appel"},
+  perf:{name:"Performance",title:"tu es prêt·e pour ton défi semi ou marathon",icon:"medal",
+    pts:[["cal3","Plan sur 12 mois, ajusté chaque semaine"],["coach","Coach 7j/7 et débrief chaque lundi"],["bolt","Prépa physique en live chaque semaine"]],
+    cta:"Réserver mon appel"}
+};
+const ORDER=["club","acc","perf"];
+
+// [libellé, points, drapeaux, pictogramme]
+const Q=[
+ {id:"goal",t:"Quel est ton objectif principal ?",o:[
+   ["Reprendre la course à pied",{club:3,acc:1},null,"shoe"],
+   ["Je suis blessé·e et j'aimerais reprendre",{acc:4},{injured:1},"hurt"],
+   ["Progresser, aller plus loin",{club:1,acc:1,perf:3},null,"up"]]},
+ {id:"pain",t:"As-tu encore mal aujourd'hui ?",when:a=>a.goal===1,o:[
+   ["Oui, la douleur est encore là",{acc:2},{pain:2},"bolt"],
+   ["Un peu, par moments",{acc:1},{pain:1},"hurt"],
+   ["Non, plus de douleur",{club:1},{pain:0},"ok"]]},
+ {id:"level",t:"Où en es-tu aujourd'hui ?",o:[
+   ["Je ne cours plus depuis plusieurs mois",{club:2,acc:1},null,"sofa"],
+   ["Je cours de temps en temps",{club:2,acc:1,perf:1},null,"cal1"],
+   ["Je cours au moins 2 fois par semaine",{acc:1,perf:2},null,"cal3"]]},
+ {id:"block",t:"Qu'est-ce qui t'a freiné·e jusqu'ici ?",o:[
+   ["Je recommence puis j'abandonne",{club:1,acc:1},{block:"le cycle reprise / abandon"},"loop"],
+   ["Les douleurs qui reviennent",{acc:2},{block:"les douleurs qui reviennent"},"hurt"],
+   ["Le manque de temps",{club:2},{block:"le manque de temps"},"sand"],
+   ["Je ne sais pas par où commencer",{club:1,acc:1},{block:"ne pas savoir par où commencer"},"sign"]]},
+ {id:"race",t:"Un semi ou un marathon dans les 12 prochains mois, ça te tente ?",o:[
+   ["Oui, c'est mon défi",{perf:4},{challenge:1},"medal"],
+   ["Peut-être un jour",{club:1,acc:1},null,"sand"],
+   ["Non, je veux surtout courir sans douleur",{club:2,acc:2},null,"heart"]]},
+ {id:"time",t:"Combien de temps peux-tu consacrer à ta course chaque semaine ?",o:[
+   ["1 à 2 heures",{club:3},null,"t1"],
+   ["2 à 4 heures",{club:1,acc:2,perf:1},null,"t2"],
+   ["4 heures ou plus",{acc:1,perf:3},null,"t3"]]},
+ {id:"help",t:"De quoi as-tu le plus besoin ?",o:[
+   ["Un cadre et une communauté",{club:4},null,"group"],
+   ["Un plan personnalisé et un coach chaque semaine",{acc:4},null,"plan"],
+   ["Un coach à mes côtés 7j/7",{perf:4},null,"coach"]]},
+ {id:"start",t:"Quand veux-tu commencer ?",o:[
+   ["Dès maintenant",{},{heat:"chaud"},"bolt"],
+   ["Dans le mois",{},{heat:"tiède"},"soon"],
+   ["Plus tard",{},{heat:"froid"},"later"]]},
+ {id:"budget",t:"Combien es-tu prêt·e à investir chaque mois dans ton projet ?",o:[
+   ["Moins de 100 €",{},{budget:1},"c1"],
+   ["Entre 100 € et 200 €",{},{budget:2},"c2"],
+   ["Plus de 200 €",{},{budget:3},"c3"]]},
+ {id:"commit",t:"Prêt·e à t'engager 12 mois pour aller au bout de ton défi ?",when:a=>a.race===0,o:[
+   ["Oui, je veux aller au bout",{},{commit:1},"flag"],
+   ["Je préfère rester sans engagement",{club:1,acc:1},null,"free"]]}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const $=id=>document.getElementById(id);
+const active=a=>Q.filter(q=>!q.when||q.when(a));
+let S={lead:{first:"",email:"",phone:"",ok:false},a:{},i:0,form:false,done:false,sent:false};
+
+function decide(a){
+  const sc={club:0,acc:0,perf:0},f={};
+  for(const q of active(a)){const k=a[q.id];if(k==null)continue;const [,p,fl]=q.o[k];for(const o in p)sc[o]+=p[o];Object.assign(f,fl||{})}
+  const budget=f.budget||1;
+  const top=ORDER.reduce((b,o)=>sc[o]>sc[b]||(sc[o]===sc[b]&&o==="acc")?o:b,"club");
+  let pick=top;
+  if(f.challenge&&f.commit&&budget>=3)pick="perf";
+  else{
+    if(pick==="perf")pick="acc";
+    if(f.injured&&budget>=2)pick="acc";
+    if(budget===1)pick="club";
+  }
+  return {pick,top,sc,flags:f};
+}
+
+function sendLead(r){
+  if(S.sent||!CONFIG.webhook)return;
+  S.sent=true;
+  const answers=Object.fromEntries(active(S.a).map(q=>[q.t,q.o[S.a[q.id]]?.[0]]));
+  fetch(CONFIG.webhook,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+    prenom:S.lead.first,email:S.lead.email,telephone:S.lead.phone,consentement:S.lead.ok,
+    offre:OFFERS[r.pick].name,offre_ideale:OFFERS[r.top].name,chaleur:r.flags.heat||"",frein:r.flags.block||"",douleur:["non","un peu","oui"][r.flags.pain]??"",scores:r.sc,reponses:answers,date:new Date().toString()
+  })}).catch(()=>{});
+}
+
+function bookingUrl(k){
+  let u=CONFIG.booking[k];if(!u)return "";
+  if(CONFIG.prefill){try{const x=new URL(u);x.searchParams.set("name",S.lead.first);x.searchParams.set("email",S.lead.email);u=x.toString()}catch(e){}}
+  return u;
+}
+
+const RUNNER=`<svg class="run" viewBox="0 0 44 44" style="left:VAR"><circle cx="27" cy="7" r="5" fill="#034448"/><path d="M24 14L18 26l8 4-4 12M18 26l-8 8M22 16l10 6 6-4M22 16l-10 2-4 6" stroke="#034448" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
+const FLAG=`<svg class="flag" viewBox="0 0 24 30"><path d="M3 29V2" stroke="#034448" stroke-width="2.5" stroke-linecap="round"/><path d="M4 3h17v11H4z" fill="#fff" stroke="#034448" stroke-width="1.5"/><path d="M4 3h4.25v3.7H4zM12.5 3h4.25v3.7H12.5zM8.25 6.7h4.25v3.6H8.25zM16.75 6.7H21v3.6h-4.25zM4 10.3h4.25V14H4zM12.5 10.3h4.25V14H12.5z" fill="#034448"/></svg>`;
+let lastP=0;
+const track=p=>`<div class="trk" aria-hidden="true"><div class="rail"></div><div class="fill" style="width:${lastP}%"></div>${RUNNER.replace("VAR",Math.min(lastP,90)+"%")}${FLAG}</div>`;
+function moveTrack(p){
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const f=$("app").querySelector(".trk .fill"),r=$("app").querySelector(".trk .run");
+    if(f){f.style.width=p+"%";r.style.left=Math.min(p,90)+"%"}lastP=p;
+  }));
+}
+
+function render(){
+  const app=$("app"),qs=active(S.a),n=qs.length+1;
+  if(S.form){
+    const r=decide(S.a);
+    app.innerHTML=`<div class="anim">${track()}
+    <div class="center"><span class="step">Dernière étape</span>
+    <h2>Ta recommandation est prête !</h2></div>
+    <div class="tease" aria-hidden="true"><div class="blur"><span style="width:40%"></span><b>${esc(OFFERS[r.pick].name)}</b><span style="width:90%"></span><span style="width:75%"></span><span style="width:82%"></span></div>
+      <div class="lock"><div><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Débloque ton résultat</div></div></div>
+    <form id="lead" novalidate>
+      <input type="text" id="first" autocomplete="given-name" placeholder="Prénom *" value="${esc(S.lead.first)}">
+      <input type="email" id="email" autocomplete="email" placeholder="Email *" value="${esc(S.lead.email)}">
+      <div class="tel"><span>+33</span><input type="tel" id="phone" autocomplete="tel-national" placeholder="06 12 34 56 78 *" value="${esc(S.lead.phone)}"></div>
+      <label class="chk"><input type="checkbox" id="ok" ${S.lead.ok?"checked":""}><span>J'accepte d'être recontacté·e et de recevoir des informations par email</span></label>
+      <p class="err" id="err"></p>
+      <button class="btn" type="submit">Voir ma recommandation <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+    <button class="back" id="back" type="button">← Retour</button></div>`;
+    moveTrack(qs.length/n*100);
+    $("back").onclick=()=>{S.form=false;S.i=qs.length-1;render()};
+    $("lead").onsubmit=e=>{
+      e.preventDefault();
+      const L={first:$("first").value.trim(),email:$("email").value.trim(),phone:$("phone").value.trim(),ok:$("ok").checked};
+      const msg=!L.first?"Indique ton prénom.":!/^\S+@\S+\.\S+$/.test(L.email)?"Indique un email valide.":L.phone.replace(/\D/g,"").length<9?"Indique un numéro de téléphone valide.":!L.ok?"Coche la case pour continuer.":"";
+      if(msg){$("err").textContent=msg;return}
+      S.lead=L;S.form=false;S.done=true;render();window.scrollTo({top:0});
+    };
+    return;
+  }
+  if(S.done){
+    const r=decide(S.a),o=OFFERS[r.pick],url=bookingUrl(r.pick);
+    sendLead(r);
+    const cols=["#f57920","#034448","#ffb27a","#8fc7c0"];
+    const conf=[...Array(14)].map((_,i)=>{const a=i/14*6.283,d=62+(i%3)*10;return `<i class="conf" style="left:${75+Math.cos(a)*d-4}px;top:${75+Math.sin(a)*d-4}px;background:${cols[i%4]};transform:rotate(${i*37}deg);animation-delay:${i*30}ms"></i>`}).join("");
+    app.innerHTML=`<div class="res anim">${track()}
+      <div class="badge">${conf}<svg viewBox="0 0 150 150" aria-hidden="true">
+        <circle cx="75" cy="75" r="56" fill="#fff2e7"/><circle cx="75" cy="75" r="56" fill="none" stroke="#f57920" stroke-width="5" stroke-dasharray="6 7"/>
+        <circle cx="75" cy="75" r="42" fill="#034448"/>
+        <g transform="translate(49 49) scale(1.08)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="bw">${I[o.icon].replace(/class="a"/g,'fill="#f57920" stroke="none"').replace(/class="s"/g,'stroke="#ffb27a"')}</g></svg></div>
+      <span class="pill">Ta recommandation · ${esc(o.name)}</span>
+      <h2>${esc(S.lead.first)}, ${esc(o.title)}</h2>
+      ${r.flags.block?`<p class="focus">Ton frein principal : <strong>${esc(r.flags.block)}</strong></p>`:""}
+      <div class="perks">${o.pts.map(([k,t])=>`<div class="perk"><svg viewBox="0 0 48 48" aria-hidden="true">${I[k]}</svg><span>${esc(t)}</span></div>`).join("")}</div>
+      <div class="path"><span><b>1</b>Tu réserves</span><i></i><span><b>2</b>On échange 20 min</span><i></i><span><b>3</b>Ton plan démarre</span></div>
+      <a class="btn" id="cta" href="${esc(url||"#")}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${esc(o.cta)}</a>
+    </div>`;
+    moveTrack(100);
+    $("cta").onclick=e=>{if(!url)e.preventDefault()};
+    return;
+  }
+  const q=qs[S.i],sel=S.a[q.id];
+  app.innerHTML=`<div class="anim">${track()}
+    <span class="step">Question ${S.i+1} / ${qs.length}</span>
+    <h2 id="qt">${esc(q.t)}</h2>
+    <div class="opts${q.o.length===4?" q4":""}" role="radiogroup" aria-labelledby="qt">${q.o.map((x,k)=>`<button type="button" role="radio" aria-checked="${sel===k}" class="opt${sel===k?" on":""}" id="opt-${q.id}-${k}" data-k="${k}"><span class="ck">${CHECK}</span><span class="ic">${ico(x[3])}</span><span>${esc(x[0])}</span></button>`).join("")}</div>
+    ${S.i?`<button class="back" id="back" type="button">← Retour</button>`:""}</div>`;
+  moveTrack(S.i/n*100);
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    S.a[q.id]=+b.dataset.k;
+    for(const x of Q)if(x.when&&!x.when(S.a))delete S.a[x.id];
+    app.querySelectorAll(".opt").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-checked",x===b)});
+    setTimeout(()=>{if(S.i+1<active(S.a).length)S.i++;else S.form=true;render();$("app").querySelector(".opt,input")?.focus({preventScroll:true})},260);
+  });
+  if(S.i)$("back").onclick=()=>{S.i--;render()};
+}
+
+const h=window.claude?.hot;
+h?.snapshot(()=>S);
+const start=d=>{if(d&&d.lead)S=d;render()};
+h?.ready?h.ready(start):start(h?.data??null);
+}
+</script>
+</body>
+</html>
